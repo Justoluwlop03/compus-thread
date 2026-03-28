@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - CampusThread</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6f00d2;
+            --secondary-color: #fff;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background-color: var(--secondary-color);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--text-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .admin-panel-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .admin-panel-btn:hover {
+            background-color: #5a0099;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== SHOP HEADER ===== */
+        .shop-header {
+            padding: 2rem 0;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 2rem;
+        }
+
+        .shop-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .shop-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* ===== FILTERS ===== */
+        .filters-section {
+            background: var(--secondary-color);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .filters-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .filter-group select {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 0.95rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(111, 0, 210, 0.1);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .filter-btn-primary:hover {
+            background-color: #5a0099;
+        }
+
+        .filter-btn-secondary {
+            background-color: #e0e0e0;
+            color: var(--text-dark);
+        }
+
+        .filter-btn-secondary:hover {
+            background-color: #d0d0d0;
+        }
+
+        /* ===== TABS ===== */
+        .view-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .view-tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            position: relative;
+            bottom: -2px;
+        }
+
+        .view-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .view-tab:hover {
+            color: var(--primary-color);
+        }
+
+        /* ===== TAB CONTENT ===== */
+        .tab-view {
+            display: none;
+        }
+
+        .tab-view.active {
+            display: block;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+        }
+
+        /* ===== PRODUCTS GRID ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-card {
+            background: var(--secondary-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--text-dark);
+            min-height: 2.2rem;
+        }
+
+        .product-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .product-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--primary-color);
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #5a0099;
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--secondary-color);
+            border-radius: var(--border-radius);
+            border: 2px dashed #e0e0e0;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: #ccc;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .empty-state p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background-color: var(--text-dark);
+            color: var(--secondary-color);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #999;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                font-size: 0.9rem;
+            }
+
+            .shop-title {
+                font-size: 1.8rem;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-actions {
+                flex-direction: column;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .shop-header {
+                padding: 1.5rem 0;
+            }
+
+            .shop-title {
+                font-size: 1.3rem;
+            }
+
+            .shop-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .filters-section {
+                padding: 1.5rem;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .view-tab {
+                padding: 0.8rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .product-image {
+                height: 150px;
+                font-size: 2.5rem;
+            }
+
+            .product-info {
+                padding: 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">Campus<span>Thread</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#shops">Shops</a></li>
+                <li><a href="#universities">Universities</a></li>
+                <li><a href="#brands">Brands</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="vendoradmin.html" class="admin-panel-btn">
+                    <i class="fas fa-cogs"></i> Vendor Admin
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Shop Header -->
+        <div class="shop-header">
+            <h1 class="shop-title"><i class="fas fa-shopping-bag"></i> Shop</h1>
+            <p class="shop-subtitle">Browse products from vendors across different universities and brands</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section">
+            <h2 class="filters-title"><i class="fas fa-filter"></i> Filter Products</h2>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="universityFilter">University</label>
+                    <select id="universityFilter">
+                        <option value="">All Universities</option>
+                        <option value="UNILAG">UNILAG</option>
+                        <option value="OAU">OAU</option>
+                        <option value="UNN">UNN</option>
+                        <option value="UI">UI</option>
+                        <option value="Lautech">Lautech</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="brandFilter">Brand</label>
+                    <select id="brandFilter">
+                        <option value="">All Brands</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Hoodies & Sweatshirts">Hoodies & Sweatshirts</option>
+                        <option value="Graphic Tees">Graphic Tees</option>
+                        <option value="Polos">Polos</option>
+                        <option value="Jackets">Jackets</option>
+                        <option value="Caps & Beanies">Caps & Beanies</option>
+                        <option value="Accessories">Accessories</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="priceFilter">Max Price (₦)</label>
+                    <input type="number" id="priceFilter" placeholder="e.g., 50000" min="0">
+                </div>
+            </div>
+
+            <div class="filter-actions" style="margin-top: 1.5rem;">
+                <button class="filter-btn filter-btn-primary" onclick="applyFilters()">
+                    <i class="fas fa-search"></i> Apply Filters
+                </button>
+                <button class="filter-btn filter-btn-secondary" onclick="resetFilters()">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- View Tabs -->
+        <div class="view-tabs">
+            <button class="view-tab active" onclick="switchView('all')">
+                <i class="fas fa-th"></i> All Products
+            </button>
+            <button class="view-tab" onclick="switchView('universities')">
+                <i class="fas fa-building"></i> By University
+            </button>
+            <button class="view-tab" onclick="switchView('brands')">
+                <i class="fas fa-user"></i> By Brand
+            </button>
+        </div>
+
+        <!-- All Products View -->
+        <div id="all" class="tab-view active">
+            <div id="allProductsContainer"></div>
+        </div>
+
+        <!-- By University View -->
+        <div id="universities" class="tab-view">
+            <div id="universitiesContainer"></div>
+        </div>
+
+        <!-- By Brand View -->
+        <div id="brands" class="tab-view">
+            <div id="brandsContainer"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>CampusThread</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">All Products</a></li>
+                    <li><a href="#">By University</a></li>
+                    <li><a href="#">By Brand</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>For Vendors</h4>
+                <ul>
+                    <li><a href="vendoradmin.html">Vendor Admin</a></li>
+                    <li><a href="#">Become a Vendor</a></li>
+                    <li><a href="#">Vendor Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CampusThread. All rights reserved. | <a href="#" style="color: #999;">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script>
+        let allProducts = [];
+        let filteredProducts = [];
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            loadProducts();
+            setupBrandFilter();
+            displayAllProducts();
+        });
+
+        // Load products from localStorage
+        function loadProducts() {
+            allProducts = JSON.parse(localStorage.getItem('campusThreadProducts') || '[]');
+            // Sort by creation date (newest first)
+            allProducts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            filteredProducts = [...allProducts];
+        }
+
+        // Setup brand filter dropdown
+        function setupBrandFilter() {
+            const brands = [...new Set(allProducts.map(p => p.brand))];
+            const brandFilter = document.getElementById('brandFilter');
+
+            brands.forEach(brand => {
+                const option = document.createElement('option');
+                option.value = brand;
+                option.textContent = brand;
+                brandFilter.appendChild(option);
+            });
+        }
+
+        // Switch views
+        function switchView(viewName) {
+            // Hide all views
+            document.querySelectorAll('.tab-view').forEach(view => {
+                view.classList.remove('active');
+            });
+            document.querySelectorAll('.view-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected view
+            document.getElementById(viewName).classList.add('active');
+            event.target.closest('.view-tab').classList.add('active');
+
+            // Render specific view
+            if (viewName === 'universities') {
+                displayByUniversity();
+            } else if (viewName === 'brands') {
+                displayByBrand();
+            } else {
+                displayAllProducts();
+            }
+        }
+
+        // Apply filters
+        function applyFilters() {
+            const university = document.getElementById('universityFilter').value;
+            const brand = document.getElementById('brandFilter').value;
+            const category = document.getElementById('categoryFilter').value;
+            const maxPrice = parseFloat(document.getElementById('priceFilter').value) || Infinity;
+
+            filteredProducts = allProducts.filter(product => {
+                return (
+                    (!university || product.university === university) &&
+                    (!brand || product.brand === brand) &&
+                    (!category || product.category === category) &&
+                    product.price <= maxPrice
+                );
+            });
+
+            displayAllProducts();
+        }
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('universityFilter').value = '';
+            document.getElementById('brandFilter').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('priceFilter').value = '';
+            filteredProducts = [...allProducts];
+            displayAllProducts();
+        }
+
+        // Display all products
+        function displayAllProducts() {
+            const container = document.getElementById('allProductsContainer');
+
+            if (filteredProducts.length === 0) {
+                container.innerHTML = `<div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <p>No products found. Try adjusting your filters or check back later!</p>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = `<div class="products-grid">
+                ${filteredProducts.map(product => createProductCard(product)).join('')}
+            </div>`;
+        }
+
+        // Display products by university
+        function displayByUniversity() {
+            const container = document.getElementById('universitiesContainer');
+            const universities = [...new Set(filteredProducts.map(p => p.university))];
+
+            if (universities.length === 0) {
+                container.innerHTML = `<div class="empty-state">
+                    <i class="fas fa-inbox">jj</i>
+                    <p>No products found!</p>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = universities.map(university => {
+                const universityProducts = filteredProducts.filter(p => p.university === university);
+                return `
+                    <div class="section">
+                        <h2 class="section-title">
+                            <i class="fas fa-building"></i> ${university}
+                        </h2>
+                        <div class="products-grid">
+                            ${universityProducts.map(product => createProductCard(product)).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Display products by brand
+        function displayByBrand() {
+            const container = document.getElementById('brandsContainer');
+            const brands = [...new Set(filteredProducts.map(p => p.brand))];
+
+            if (brands.length === 0) {
+                container.innerHTML = `<div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <p>No products found!</p>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = brands.map(brand => {
+                const brandProducts = filteredProducts.filter(p => p.brand === brand);
+                return `
+                    <div class="section">
+                        <h2 class="section-title">
+                            <i class="fas fa-user"></i> ${brand}
+                        </h2>
+                        <div class="products-grid">
+                            ${brandProducts.map(product => createProductCard(product)).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Create product card HTML
+        function createProductCard(product) {
+            return `
+                <div class="product-card">
+                    <div class="product-image">${product.image}</div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-meta">
+                            <span><i class="fas fa-building"></i> ${product.university}</span>
+                            <span><i class="fas fa-user"></i> ${product.brand}</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">₦${product.price.toLocaleString()}</span>
+                            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Add to cart (placeholder function)
+        function addToCart(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (product) {
+                alert(`Added "${product.name}" to cart!`);
+                // TODO: Implement actual cart functionality
+            }
+        }
+
+        // Reload products when storage changes (for real-time updates)
+        window.addEventListener('storage', function () {
+            loadProducts();
+            setupBrandFilter();
+            displayAllProducts();
+        });
+    </script>
+</body>
+
+</html>
